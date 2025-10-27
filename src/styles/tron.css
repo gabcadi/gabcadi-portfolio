@@ -1,0 +1,156 @@
+/* Tron: Legacy inspired welcome styles */
+:root{
+  --tron-cyan: #00f7ff;
+  --tron-cyan-soft: #48ffff;
+  --tron-blue: #0b1b2b;
+  --tron-deep: #07101a;
+  --tron-dark: #03080f;
+  --glow: 0 0 12px rgba(0,247,255,0.8), 0 0 24px rgba(0,247,255,0.5), 0 0 48px rgba(0,247,255,0.25);
+}
+
+html, body, #root{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 20%, var(--tron-blue) 0%, var(--tron-deep) 40%, var(--tron-dark) 100%);
+  color: white;
+  font-family: "Orbitron", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell;
+  overflow: hidden;
+}
+
+/* Grid floor */
+.tron-grid{
+  position: absolute;
+  inset: 0;
+  perspective: 800px;
+  pointer-events: none;
+}
+
+.tron-grid::before{
+  content: "";
+  position: absolute;
+  left: -5vw;
+  right: -5vw;
+  bottom: -10vh;
+  height: 75vh;
+  background-image:
+    linear-gradient(rgba(0,247,255,0.25) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(0,247,255,0.25) 2px, transparent 2px);
+  background-size: 40px 40px, 40px 40px;
+  transform-origin: center top;
+  transform: rotateX(70deg) translateZ(0);
+  box-shadow: inset 0 0 100px rgba(0,247,255,0.15);
+  filter: drop-shadow(0 0 10px rgba(0,247,255,0.35));
+  animation: gridShift 12s linear infinite;
+}
+
+@keyframes gridShift{
+  0%{ background-position: 0 0, 0 0; }
+  100%{ background-position: 0 40px, 40px 0; }
+}
+
+/* Horizon glow */
+.horizon{
+  position: absolute;
+  left: 0; right: 0;
+  top: 35vh;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tron-cyan), transparent);
+  filter: blur(0.6px) drop-shadow(0 0 8px rgba(0,247,255,0.9));
+}
+
+/* Scanlines */
+.scanlines{
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 3px, transparent 6px);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Main layout */
+.grid-wrapper{
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.title{
+  font-family: "Audiowide", "Orbitron", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 8vw, 6rem);
+  color: var(--tron-cyan);
+  text-shadow: var(--glow);
+  margin: 0 0 0.35rem 0;
+}
+
+.subtitle{
+  color: #c8f9ff;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0 0 2rem 0;
+  opacity: 0.9;
+}
+
+.cta{
+  appearance: none;
+  border: 2px solid var(--tron-cyan);
+  background: rgba(0,247,255,0.08);
+  color: var(--tron-cyan);
+  padding: 0.9rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .15s ease, background .15s ease;
+  box-shadow: var(--glow), inset 0 0 20px rgba(0,247,255,0.08);
+}
+
+.cta:hover{ transform: translateY(-1px); background: rgba(0,247,255,0.12); }
+.cta:active{ transform: translateY(0); }
+
+/* Small helper text */
+.hint{
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #9fe8ee;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+/* Decorative rings */
+.rings{
+  position: absolute; inset: 0; pointer-events: none;
+}
+.rings span{
+  position: absolute; left: 50%; top: 44%;
+  transform: translate(-50%, -50%);
+  width: min(70vmin, 900px);
+  height: min(70vmin, 900px);
+  border-radius: 50%;
+  border: 2px solid rgba(0,247,255,0.18);
+  box-shadow: 0 0 40px rgba(0,247,255,0.12) inset;
+  animation: pulse 4.5s ease-in-out infinite;
+}
+.rings span:nth-child(2){ width: min(55vmin, 720px); height: min(55vmin, 720px); animation-delay: .6s; }
+.rings span:nth-child(3){ width: min(40vmin, 520px); height: min(40vmin, 520px); animation-delay: 1.2s; }
+
+@keyframes pulse{
+  0%,100%{ filter: drop-shadow(0 0 10px rgba(0,247,255,0.25)); }
+  50%{ filter: drop-shadow(0 0 26px rgba(0,247,255,0.55)); }
+}
+
+/* Footer credit area */
+.credit{
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; color: #89d9df; opacity: 0.8; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.credit a{ color: var(--tron-cyan-soft); text-decoration: none; }
+.credit a:hover{ text-decoration: underline; }

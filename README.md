@@ -1,16 +1,39 @@
-# React + Vite
+# gabcadi portfolio — The Grid (Tron: Legacy)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing de bienvenida con temática Tron: Legacy en React + Vite.
 
-Currently, two official plugins are available:
+## Música de fondo (opcional)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Para reproducir "The Grid" de Daft Punk en tu sitio, debes usar un archivo de audio que tengas derecho a utilizar.
 
-## React Compiler
+1) Coloca tu archivo MP3 en `public/assets/the-grid.mp3`.
+2) Inicia la página y pulsa el botón "Entrar al Grid" (por políticas del navegador, el audio necesita una interacción del usuario para iniciar con sonido).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Si no tienes el archivo, se incluye un enlace para escucharlo en YouTube en una pestaña aparte.
 
-## Expanding the ESLint configuration
+> Nota legal: No se incluye ningún audio con copyright en este repositorio. Asegúrate de contar con los permisos correspondientes antes de distribuir música.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Ejecutar
+
+Dev:
+
+```
+npm run dev
+```
+
+Build:
+
+```
+npm run build
+```
+
+Preview:
+
+```
+npm run preview
+```
+
+## Créditos
+
+- Tipografías: Google Fonts (Orbitron, Audiowide)
+- Estética inspirada en Tron: Legacy
